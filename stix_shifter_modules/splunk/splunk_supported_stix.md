@@ -58,7 +58,7 @@
 | **x-oca-asset**:hostname | host |
 | **x-oca-asset**:x_operating_system | os |
 | **directory**:path | file_path, process_path, parent_process_path |
-| **domain-name**:value | query, recipient_domain, src_user_domain, ssl_issuer_email_domain, ssl_subject_email_domain |
+| **domain-name**:value | query, url_domain, recipient_domain, src_user_domain, ssl_issuer_email_domain, ssl_subject_email_domain |
 | **x-readable-payload**:value | _raw |
 | **email-addr**:value | src_user, recipient, ssl_issuer_email, ssl_subject_email |
 | **email-addr**:x_recipient_domain_ref.value | recipient_domain |
@@ -180,6 +180,7 @@
 | directory | path | file_path |
 | <br> | | |
 | domain-name | value | query |
+| domain-name | value | url_domain |
 | domain-name | value | ssl_issuer_email_domain |
 | domain-name | value | ssl_subject_email_domain |
 | domain-name | value | recipient_domain |
