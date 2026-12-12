@@ -38,6 +38,7 @@ fields = ", ".join([
     "file_hash",
     "user",
     "url",
+    "url_domain",
     "protocol",
     "host",
     "source",
@@ -277,6 +278,7 @@ class TestStixToSpl(unittest.TestCase, object):
         stix_pattern = "[domain-name:value = 'example.com']"
         query = translation.translate('splunk', 'query', '{}', stix_pattern)
         queries = f'search ((query = "example.com") ' \
+                  f'OR (url_domain = "example.com") ' \
                   f'OR (recipient_domain = "example.com") ' \
                   f'OR (src_user_domain = "example.com") ' \
                   f'OR (ssl_issuer_email_domain = "example.com") ' \
@@ -291,6 +293,7 @@ class TestStixToSpl(unittest.TestCase, object):
         query = translation.translate('splunk', 'query', '{}', stix_pattern)
         # Expect the STIX AND to convert to an SPL OR.
         queries = f'search ((query = "example.com") ' \
+                  f'OR (url_domain = "example.com") ' \
                   f'OR (recipient_domain = "example.com") ' \
                   f'OR (src_user_domain = "example.com") ' \
                   f'OR (ssl_issuer_email_domain = "example.com") ' \
@@ -309,6 +312,7 @@ class TestStixToSpl(unittest.TestCase, object):
         queries = f'search (((src_mac = "00-00-5E-00-53-00") ' \
                   f'OR (dest_mac = "00-00-5E-00-53-00")) ' \
                   f'AND ((query = "example.com") ' \
+                  f'OR (url_domain = "example.com") ' \
                   f'OR (recipient_domain = "example.com") ' \
                   f'OR (src_user_domain = "example.com") ' \
                   f'OR (ssl_issuer_email_domain = "example.com") ' \
@@ -327,6 +331,7 @@ class TestStixToSpl(unittest.TestCase, object):
                   f'AND (((src_mac = "00-00-5E-00-53-00") ' \
                   f'OR (dest_mac = "00-00-5E-00-53-00")) ' \
                   f'AND ((query = "example.com") ' \
+                  f'OR (url_domain = "example.com") ' \
                   f'OR (recipient_domain = "example.com") ' \
                   f'OR (src_user_domain = "example.com") ' \
                   f'OR (ssl_issuer_email_domain = "example.com") ' \

@@ -709,6 +709,10 @@
       "object": "windows-registry-key"
     }
   ],
+  "url_domain": {
+    "key": "domain-name.value",
+    "object": "url_domain"
+  },
   "url": [
     {
       "key": "url.value",

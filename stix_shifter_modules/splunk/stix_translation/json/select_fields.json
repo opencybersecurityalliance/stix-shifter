@@ -9,6 +9,7 @@
     "file_hash",
     "user",
     "url",
+    "url_domain",
     "protocol",
     "host",
     "source",

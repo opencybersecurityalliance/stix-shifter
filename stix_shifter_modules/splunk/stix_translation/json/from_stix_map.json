@@ -112,6 +112,7 @@
     "fields": {
       "value": [
         "query",
+        "url_domain",
         "recipient_domain",
         "src_user_domain",
         "ssl_issuer_email_domain",
