@@ -53,10 +53,8 @@ class STIXQueryBuilder(STIXPatternListener):
     def exitPrimitiveLiteral(self, ctx) -> None:
         if DEBUG:
             logger.debug("{} {} {}".format("PrimitiveLiteral", ctx, ctx.getText()))
-        # This can be TimestampLiteral or BoolLiteral.  These should be handed with more specific targets, e.g.
-        #   exitTimestampLiteral and exitBoolLiteral.
-        # self.push(ctx.getText().strip("'"))
-        pass
+        if ctx.BoolLiteral():
+            self.push(ctx.getText() == "true")
 
     def exitPropTestRegex(self, ctx: STIXPatternParser.PropTestRegexContext) -> None:
         if DEBUG:
